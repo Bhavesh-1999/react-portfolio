@@ -88,30 +88,37 @@ const Projects: React.FC = () => (
       >
         Projects
       </Typography>
-      <Grid container rowSpacing={6} columnSpacing={4}>
+      <Grid container rowSpacing={{ xs: 4, sm: 6 }} columnSpacing={{ xs: 2, sm: 4 }}>
         {projects.map(({ title, duration, techStack, description }) => (
           <Grid item xs={12} md={6} key={title} {...({} as any)}>
             <Card
               sx={{
                 backgroundColor: "#232323",
                 color: "#fff",
-                borderRadius: 4,
+                borderRadius: { xs: 2, sm: 4 },
                 boxShadow: "0 4px 18px 0 rgba(0,0,0,0.20)",
                 transition: "transform 0.2s, box-shadow 0.2s",
+                height: "100%",
+                display: "flex",
+                flexDirection: "column",
                 "&:hover": {
-                  transform: "translateY(-6px) scale(1.03)",
+                  transform: { xs: "translateY(-2px)", sm: "translateY(-6px) scale(1.03)" },
                   boxShadow: "0 8px 32px 0 rgba(248,248,157,0.18)",
                   border: "1.5px solid #f8f89d",
                 },
               }}
             >
-              <CardContent>
+              <CardContent sx={{ flexGrow: 1, display: "flex", flexDirection: "column" }}>
                 <Typography
                   variant="h5"
                   fontWeight={800}
                   color="#fff"
                   gutterBottom
-                  sx={{ letterSpacing: "-0.02em" }}
+                  sx={{ 
+                    letterSpacing: "-0.02em",
+                    fontSize: { xs: "1.3rem", sm: "1.5rem" },
+                    lineHeight: 1.2
+                  }}
                 >
                   {title}
                 </Typography>
@@ -119,17 +126,31 @@ const Projects: React.FC = () => (
                   variant="subtitle2"
                   color="#bbb"
                   gutterBottom
-                  sx={{ mb: 2 }}
+                  sx={{ 
+                    mb: 2,
+                    fontSize: { xs: "0.8rem", sm: "0.875rem" }
+                  }}
                 >
                   {duration}
                 </Typography>
                 <Typography
                   variant="body1"
-                  sx={{ mb: 3, color: "#EEE", fontSize: "1.07rem", lineHeight: 1.7 }}
+                  sx={{ 
+                    mb: 3, 
+                    color: "#EEE", 
+                    fontSize: { xs: "0.95rem", sm: "1.07rem" }, 
+                    lineHeight: 1.7,
+                    flexGrow: 1
+                  }}
                 >
                   {description}
                 </Typography>
-                <Stack direction="row" spacing={1} flexWrap="wrap">
+                <Stack 
+                  direction="row" 
+                  spacing={1} 
+                  flexWrap="wrap"
+                  sx={{ gap: 1, mt: "auto" }}
+                >
                   {techStack.map(tech => (
                     <Chip
                       label={tech}
@@ -139,7 +160,8 @@ const Projects: React.FC = () => (
                         bgcolor: "#293364",
                         color: "#f8f89d",
                         fontWeight: 700,
-                        mb: 1,
+                        fontSize: { xs: "0.7rem", sm: "0.75rem" },
+                        height: { xs: 24, sm: 28 }
                       }}
                     />
                   ))}

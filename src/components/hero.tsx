@@ -17,14 +17,15 @@ const Hero: React.FC = () => (
       aria-hidden="true"
       sx={{
         position: "absolute",
-        top: { xs: "20%", sm: "25%" },
-        left: { xs: "5%", sm: "8%" },
-        fontSize: { xs: "15rem", sm: "18rem" },
+        top: { xs: "20%", sm: "20%", md: "25%" },
+        left: { xs: "5%", sm: "5%", md: "8%" },
+        fontSize: { xs: "6rem", sm: "10rem", md: "15rem", lg: "18rem" },
         fontWeight: 800,
-        color: "rgba(255, 255, 255, 0.08)",
+        color: "rgba(255, 255, 255, 0.06)",
         userSelect: "none",
         lineHeight: 1,
         zIndex: 0,
+        opacity: { xs: 0.5, sm: 0.7, md: 1 },
       }}
     >
       2025
@@ -39,9 +40,10 @@ const Hero: React.FC = () => (
         display: "flex",
         flexDirection: "column",
         justifyContent: "center",
-        pl: { xs: 4, sm: 16 },
-        pr: { xs: 4, sm: 0 },
-        maxWidth: 900,
+        pl: { xs: 3, sm: 8, md: 16 },
+        pr: { xs: 3, sm: 8, md: 0 },
+        maxWidth: { xs: "100%", md: 900 },
+        pt: { xs: 8, sm: 0 }, // Add top padding for mobile to account for header
       }}
     >
       <Typography
@@ -49,10 +51,11 @@ const Hero: React.FC = () => (
         variant="h1"
         sx={{
           fontWeight: 900,
-          fontSize: { xs: "3.5rem", sm: "5rem" },
+          fontSize: { xs: "2.8rem", sm: "3.8rem", md: "4.8rem", lg: "5.2rem" },
           letterSpacing: "-0.05em",
           marginBottom: 1,
           userSelect: "none",
+          lineHeight: { xs: 1.1, sm: 1.2 },
         }}
       >
         Bhavesh Chavda
@@ -61,8 +64,9 @@ const Hero: React.FC = () => (
         variant="h4"
         sx={{
           fontWeight: 300,
-          fontSize: { xs: "1.25rem", sm: "1.75rem" },
+          fontSize: { xs: "1.2rem", sm: "1.5rem", md: "1.7rem", lg: "1.8rem" },
           marginBottom: 2,
+          lineHeight: 1.3,
         }}
       >
         .NET Full Stack Developer
@@ -72,6 +76,7 @@ const Hero: React.FC = () => (
         sx={{
           fontWeight: 300,
           marginBottom: 4,
+          fontSize: { xs: "1rem", sm: "1.1rem" },
         }}
       >
         Based in Gujarat, India
@@ -80,22 +85,34 @@ const Hero: React.FC = () => (
       <Typography
         sx={{
           fontFamily: "'Indie Flower', cursive",
-          fontSize: { xs: "1rem", sm: "1.5rem" },
+          fontSize: { xs: "1rem", sm: "1.3rem", md: "1.5rem", lg: "1.6rem" },
           color: "#f8f89d",
-          marginBottom: 6,
+          marginBottom: { xs: 4, sm: 6 },
           fontWeight: "normal",
+          lineHeight: 1.4,
         }}
       >
-        “The Game Has Changed - Have You?”
+        "The Game Has Changed - Have You?"
       </Typography>
 
-      <Stack direction="row" spacing={2}>
+      <Stack 
+        direction={{ xs: "column", sm: "row" }} 
+        spacing={{ xs: 2, sm: 2 }}
+        sx={{ 
+          flexWrap: "wrap",
+          gap: { xs: 2, sm: 2 },
+          mb: { xs: 0, sm: 0 }
+        }}
+      >
         <Button
           variant="contained"
           color="primary"
           href="#contact"
           size="large"
-          sx={{ minWidth: 140 }}
+          sx={{ 
+            minWidth: { xs: "100%", sm: 140 },
+            fontSize: { xs: "0.9rem", sm: "1rem" }
+          }}
         >
           Contact
         </Button>
@@ -106,7 +123,10 @@ const Hero: React.FC = () => (
           target="_blank"
           rel="noopener noreferrer"
           size="large"
-          sx={{ minWidth: 180 }}
+          sx={{ 
+            minWidth: { xs: "100%", sm: 180 },
+            fontSize: { xs: "0.9rem", sm: "1rem" }
+          }}
         >
           Download Resume
         </Button>
@@ -118,7 +138,11 @@ const Hero: React.FC = () => (
             rel="noopener noreferrer"
             color="primary"
             size="large"
-            sx={{ ml: 1 }}
+            sx={{ 
+              ml: { xs: 0, sm: 1 },
+              alignSelf: { xs: "center", sm: "flex-start" },
+              mb: { xs: 0, sm: 0 }
+            }}
             aria-label="LinkedIn Profile"
           >
             <LinkedInIcon fontSize="inherit" />
@@ -131,22 +155,28 @@ const Hero: React.FC = () => (
     <Box
       sx={{
         position: "absolute",
-        bottom: 24,
-        right: 24,
+        bottom: { xs: 16, sm: 24 },
+        right: { xs: 16, sm: 24 },
+        left: { xs: 16, sm: "auto" },
         color: "rgba(255, 255, 255, 0.3)",
         fontSize: 12,
         fontFamily: "'Indie Flower', cursive",
         display: "flex",
         alignItems: "center",
+        justifyContent: { xs: "center", sm: "flex-start" },
         gap: 1,
+        textAlign: { xs: "center", sm: "left" },
+        width: { xs: "calc(100% - 32px)", sm: "auto" },
       }}
     >
       <Typography sx={{
           fontFamily: "'Indie Flower', cursive",
-          fontSize: { xs: "1rem", sm: "1.5rem" },
+          fontSize: { xs: "0.9rem", sm: "1.1rem", md: "1.3rem" },
           color: "#9df8b1ff",
-          marginBottom: 6,
+          marginBottom: 0,
           fontWeight: "normal",
+          lineHeight: 1.3,
+          textAlign: "center",
         }}>Get the things done on your fingertips</Typography>
       {/* Optionally add avatar image here */}
     </Box>

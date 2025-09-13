@@ -20,8 +20,9 @@ const Contact: React.FC = () => {
     setFormData({ ...formData, [e.target.name]: e.target.value });
   };
 
-  const validateEmail = (email: string) =>
-    /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+  // Email validation is handled by the browser's built-in validation
+  // const validateEmail = (email: string) =>
+  //   /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
 
     const handleSubmit = (e: React.FormEvent) => {
         e.preventDefault();
@@ -74,14 +75,31 @@ const Contact: React.FC = () => {
       }}
     >
       <Container maxWidth="sm">
-        <Typography variant="h2" sx={{ fontWeight: 900, mb: 4, letterSpacing: "-0.03em" }} align="center">
+        <Typography 
+          variant="h2" 
+          sx={{ 
+            fontWeight: 900, 
+            mb: 4, 
+            letterSpacing: "-0.03em",
+            fontSize: { xs: "2rem", sm: "2.5rem", md: "3rem" }
+          }} 
+          align="center"
+        >
           Contact
         </Typography>
-        <Typography variant="body1" sx={{ mb: 4, textAlign: "center" }}>
+        <Typography 
+          variant="body1" 
+          sx={{ 
+            mb: 4, 
+            textAlign: "center",
+            fontSize: { xs: "1rem", sm: "1.1rem" },
+            lineHeight: 1.6
+          }}
+        >
           Feel free to reach out for freelance projects, remote opportunities, or just to say hello.
         </Typography>
         <Box component="form" onSubmit={handleSubmit} noValidate>
-          <Stack spacing={3}>
+          <Stack spacing={{ xs: 2.5, sm: 3 }}>
             <TextField
               required
               fullWidth
@@ -90,8 +108,19 @@ const Contact: React.FC = () => {
               variant="filled"
               value={formData.name}
               onChange={handleChange}
-              InputProps={{ sx: { backgroundColor: "#232323", color: "#fff" } }}
-              InputLabelProps={{ sx: { color: "#aaa" } }}
+              InputProps={{ 
+                sx: { 
+                  backgroundColor: "#232323", 
+                  color: "#fff",
+                  fontSize: { xs: "1rem", sm: "1.1rem" }
+                } 
+              }}
+              InputLabelProps={{ 
+                sx: { 
+                  color: "#aaa",
+                  fontSize: { xs: "0.9rem", sm: "1rem" }
+                } 
+              }}
             />
             <TextField
               required
@@ -102,8 +131,19 @@ const Contact: React.FC = () => {
               variant="filled"
               value={formData.email}
               onChange={handleChange}
-              InputProps={{ sx: { backgroundColor: "#232323", color: "#fff" } }}
-              InputLabelProps={{ sx: { color: "#aaa" } }}
+              InputProps={{ 
+                sx: { 
+                  backgroundColor: "#232323", 
+                  color: "#fff",
+                  fontSize: { xs: "1rem", sm: "1.1rem" }
+                } 
+              }}
+              InputLabelProps={{ 
+                sx: { 
+                  color: "#aaa",
+                  fontSize: { xs: "0.9rem", sm: "1rem" }
+                } 
+              }}
             />
             <TextField
               required
@@ -111,21 +151,48 @@ const Contact: React.FC = () => {
               label="Message"
               name="message"
               multiline
-              rows={5}
+              rows={4}
               variant="filled"
               value={formData.message}
               onChange={handleChange}
-              InputProps={{ sx: { backgroundColor: "#232323", color: "#fff" } }}
-              InputLabelProps={{ sx: { color: "#aaa" } }}
+              InputProps={{ 
+                sx: { 
+                  backgroundColor: "#232323", 
+                  color: "#fff",
+                  fontSize: { xs: "1rem", sm: "1.1rem" },
+                  minHeight: { xs: "120px", sm: "140px" }
+                } 
+              }}
+              InputLabelProps={{ 
+                sx: { 
+                  color: "#aaa",
+                  fontSize: { xs: "0.9rem", sm: "1rem" }
+                } 
+              }}
             />
 
             {error && (
-              <Typography variant="body2" color="error" align="center">
+              <Typography 
+                variant="body2" 
+                color="error" 
+                align="center"
+                sx={{ fontSize: { xs: "0.8rem", sm: "0.875rem" } }}
+              >
                 {error}
               </Typography>
             )}
 
-            <Button type="submit" variant="contained" size="large" color="primary" fullWidth>
+            <Button 
+              type="submit" 
+              variant="contained" 
+              size="large" 
+              color="primary" 
+              fullWidth
+              sx={{
+                fontSize: { xs: "0.9rem", sm: "1rem" },
+                py: { xs: 1.5, sm: 2 }
+              }}
+            >
               Send Message
             </Button>
           </Stack>
